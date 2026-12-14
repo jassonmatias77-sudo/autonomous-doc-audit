@@ -14,7 +14,9 @@ asyncpg>=0.29
 httpx>=0.27
 pypdf>=4.2
 pdfplumber>=0.11
-agno>=7.0
+# pin anterior (>=7.0) não existe no PyPI; a linha 1.x traz agno.agent.Agent
+# e agno.models.{google,openai}. O caminho demo offline não usa agno.
+agno>=1.0,<2
 google-genai>=1.0
 openai>=1.40
 python-multipart>=0.0.9
