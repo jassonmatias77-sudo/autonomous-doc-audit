@@ -1,0 +1,59 @@
+﻿name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies (subset for unit tests)
+        run: pip install -r requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest tests -q
+
+  demo-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal deps (no torch/qdrant/LLM needed)
+        run: pip install pdfplumber pypdf
+      - name: Verify demo artifacts (offline, deterministic)
+        run: python scripts/verify_demo.py
+
+  build-push-ecr:
+    needs: test
+    if: github.ref == 'refs/heads/main' && vars.ECR_REGISTRY != '' && vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    env:
+      ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.ECR_REGISTRY }}
+      - name: Build and push
+        run: |
+          IMAGE="${{ vars.ECR_REGISTRY }}/${ECR_REPOSITORY}:${{ github.sha }}"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+      - name: Update ECR (tag latest)
+        run: |
+          docker tag "${{ vars.ECR_REGISTRY }}/${ECR_REPOSITORY}:${{ github.sha }}" \
+                     "${{ vars.ECR_REGISTRY }}/${ECR_REPOSITORY}:latest"
+          docker push "${{ vars.ECR_REGISTRY }}/${ECR_REPOSITORY}:latest"
