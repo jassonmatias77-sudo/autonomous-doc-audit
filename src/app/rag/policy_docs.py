@@ -1,0 +1,68 @@
+"""Políticas internas de compliance (sintetizadas para o demo; em produção vêm do jurídico)."""
+
+POLICY_RULES = [
+    {
+        "rule_code": "CMP-001",
+        "title": "Multa contratual",
+        "severity": "HIGH",
+        "category": "financeiro",
+        "description": "Multa por descumprimento não pode exceder 10% do valor total do contrato. Multas acima de 20% exigem aprovação do comitê de risco.",
+        "source": "política_juridico_v4",
+    },
+    {
+        "rule_code": "CMP-002",
+        "title": "Rescisão sem justa causa",
+        "severity": "CRITICAL",
+        "category": "juridico",
+        "description": "Cláusulas de rescisão sem multa e sem aviso prévio mínimo de 30 dias são proibidas em contratos de prestação de serviços.",
+        "source": "política_juridico_v4",
+    },
+    {
+        "rule_code": "CMP-003",
+        "title": "Propriedade intelectual",
+        "severity": "CRITICAL",
+        "category": "juridico",
+        "description": "Cessão de propriedade intelectual deve ter compensação explícita e escopo delimitado por projeto. Cessão total sem compensação é vedada.",
+        "source": "politica_pi_v2",
+    },
+    {
+        "rule_code": "CMP-004",
+        "title": "Proteção de dados (LGPD)",
+        "severity": "HIGH",
+        "category": "privacidade",
+        "description": "Contratos que tratam dados pessoais devem prever cláusula de tratamento, DPA e responsabilidade por incidentes. Ausência bloqueia assinatura.",
+        "source": "politica_lgpd_v1",
+    },
+    {
+        "rule_code": "CMP-005",
+        "title": "Renovação automática",
+        "severity": "MEDIUM",
+        "category": "comercial",
+        "description": "Renovação automática exige alerta de 60 dias antes do término e opção de não renovação por escrito.",
+        "source": "politica_comercial_v3",
+    },
+    {
+        "rule_code": "CMP-006",
+        "title": "Pagamento antecipado",
+        "severity": "CRITICAL",
+        "category": "financeiro",
+        "description": "Pagamento antecipado acima de 50% do valor exige carta de garantia ou escrow. Acima de 90% é proibido sem aval da diretoria.",
+        "source": "politica_financeira_v2",
+    },
+    {
+        "rule_code": "CMP-007",
+        "title": "Non-compete",
+        "severity": "HIGH",
+        "category": "juridico",
+        "description": "Cláusula de não concorrência deve ter prazo máximo de 2 anos e compensação mensal proporcional. Prazos maiores exigem contrapartida financeira.",
+        "source": "política_juridico_v4",
+    },
+    {
+        "rule_code": "CMP-008",
+        "title": "Foro e lei aplicável",
+        "severity": "MEDIUM",
+        "category": "juridico",
+        "description": "Foro fora do Brasil exige aprovação do comitê de risco e indicação expressa da lei aplicável.",
+        "source": "política_juridico_v4",
+    },
+]

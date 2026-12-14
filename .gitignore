@@ -1,0 +1,19 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+# deps vendorizadas para rodar offline na máquina de desenvolvimento; um
+# clone limpo instala de requirements.txt. Não vão para o repositório.
+.libs/
+# artefatos de execução local (o demo Report/Evidência em samples/ é versionado)
+capture.db
+capture.log
+qdrant_local/
+qdrant_probe/
+_tmp_*.py
+samples/*.pdf
+!samples/README.md
+.pytest_cache/
+.ruff_cache/
+model/
+/tmp/

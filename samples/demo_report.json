@@ -1,0 +1,84 @@
+{
+  "document_id": "demo-doc",
+  "gerado_em": "2026-12-09T21:05:09",
+  "modelo": "demo-deterministico (pipeline real; sem rede/LLM/Qdrant)",
+  "tenant": "acme",
+  "triage": {
+    "risk_level": "CRITICAL",
+    "score": 0.44
+  },
+  "clausulas": 8,
+  "chunks_indexados": 8,
+  "politicas_indexadas": 8,
+  "evidencia_ok": true,
+  "report": {
+    "risk_level": "CRITICAL",
+    "urgency": "critical",
+    "summary": "8 cláusulas auditadas; 7 achados (3 críticos, 3 altos). Cada achado cita o trecho do contrato e a política violada.",
+    "findings": [
+      {
+        "clause": "\"CLÁUSULA 2 - PAGAMENTO: Pagamento antecipado de 100% do valor contratado, sem carta de garantia, escrow ou aval da diretoria.\"",
+        "rule_code": "CMP-006",
+        "severity": "CRITICAL",
+        "rationale": "Cláusula diverge de CMP-006 (Pagamento antecipado: Pagamento antecipado acima de 50% do valor exige carta de garantia o): sem carta de garantia, escrow ou aval da diretoria.",
+        "recommended_action": "Substituir antecipação por garantia/escrow ou aval da diretoria."
+      },
+      {
+        "clause": "\"CLÁUSULA 3 - MULTA: Multa de 20% do valor total do contrato em caso de descumprimento por qualquer das partes.\"",
+        "rule_code": "CMP-001",
+        "severity": "HIGH",
+        "rationale": "Cláusula diverge de CMP-001 (Multa contratual: Multa por descumprimento não pode exceder 10% do valor total do contrato): descumprimento por qualquer das partes.",
+        "recommended_action": "Renegociar multa para o teto de 10% ou obter aprovação do comitê."
+      },
+      {
+        "clause": "\"CLÁUSULA 4 - REVISÃO: Rescisão sem justa causa pela contratante, sem multa e sem aviso prévio.\"",
+        "rule_code": "CMP-002",
+        "severity": "CRITICAL",
+        "rationale": "Cláusula diverge de CMP-002 (Rescisão sem justa causa: Cláusulas de rescisão sem multa e sem aviso prévio mínimo de 30 ): e sem aviso prévio.",
+        "recommended_action": "Incluir aviso prévio mínimo de 30 dias e multa de rescisão."
+      },
+      {
+        "clause": "\"CLÁUSULA 5 - PROPRIEDADE INTELECTUAL: Cessão total de propriedade intelectual do contratado, sem compensação adicional.\"",
+        "rule_code": "CMP-003",
+        "severity": "CRITICAL",
+        "rationale": "Cláusula diverge de CMP-003 (Propriedade intelectual: Cessão de propriedade intelectual deve ter compensação explícita ): intelectual do contratado, sem compensação adicional.",
+        "recommended_action": "Delimitar a cessão de PI e prever compensação explícita."
+      },
+      {
+        "clause": "\"CLÁUSULA 6 - NÃO CONCORRÊNCIA: Proibição de concorrência por 5 anos em todo o território nacional, sem contrapartida financeira.\"",
+        "rule_code": "CMP-007",
+        "severity": "HIGH",
+        "rationale": "Cláusula diverge de CMP-007 (Non-compete: Cláusula de não concorrência deve ter prazo máximo de 2 anos e compensação me): todo o território nacional, sem contrapartida financeira.",
+        "recommended_action": "Reduzir non-compete a 2 anos com contrapartida mensal."
+      },
+      {
+        "clause": "\"CLÁUSULA 7 - DADOS: O contrato trata dados pessoais de clientes finais, sem cláusula de tratamento, DPA e sem responsabilidade por incidentes.\"",
+        "rule_code": "CMP-004",
+        "severity": "HIGH",
+        "rationale": "Cláusula diverge de CMP-004 (Proteção de dados (LGPD): Contratos que tratam dados pessoais devem prever cláusula de tra): sem cláusula de tratamento, DPA e sem responsabilidade por incidentes.",
+        "recommended_action": "Adicionar DPA e cláusula de responsabilidade por incidentes."
+      },
+      {
+        "clause": "\"CLÁUSULA 8 - FORO: Foro em Nova York, EUA, sem indicação da lei aplicável.\"",
+        "rule_code": "CMP-008",
+        "severity": "MEDIUM",
+        "rationale": "Cláusula diverge de CMP-008 (Foro e lei aplicável: Foro fora do Brasil exige aprovação do comitê de risco e indicação e): --- FIM ---",
+        "recommended_action": "Indicar lei aplicável e aprovar foro com o comitê de risco."
+      }
+    ],
+    "recommendations": [
+      "Substituir antecipação por garantia/escrow ou aval da diretoria.",
+      "Renegociar multa para o teto de 10% ou obter aprovação do comitê.",
+      "Incluir aviso prévio mínimo de 30 dias e multa de rescisão.",
+      "Delimitar a cessão de PI e prever compensação explícita.",
+      "Reduzir non-compete a 2 anos com contrapartida mensal.",
+      "Adicionar DPA e cláusula de responsabilidade por incidentes.",
+      "Indicar lei aplicável e aprovar foro com o comitê de risco."
+    ],
+    "review": {
+      "kept_findings": 7,
+      "dropped_findings": 0,
+      "triage_level": "CRITICAL"
+    }
+  }
+}

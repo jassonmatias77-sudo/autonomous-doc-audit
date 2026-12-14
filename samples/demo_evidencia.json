@@ -1,0 +1,49 @@
+{
+  "gerado_em": "2026-12-09T21:05:09",
+  "documento": "contrato_demo.pdf",
+  "tenant": "acme",
+  "clausulas": 8,
+  "politicas_indexadas": 8,
+  "chunks_indexados": 8,
+  "findings": 7,
+  "criticos": 3,
+  "altos": 3,
+  "medios": 1,
+  "risco_global": "CRITICAL",
+  "urgencia": "critical",
+  "triage": {
+    "risk_level": "CRITICAL",
+    "score": 0.44
+  },
+  "evidencia_verbatim_ok": true,
+  "achados": [
+    {
+      "rule_code": "CMP-006",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_code": "CMP-001",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "CMP-002",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_code": "CMP-003",
+      "severity": "CRITICAL"
+    },
+    {
+      "rule_code": "CMP-007",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "CMP-004",
+      "severity": "HIGH"
+    },
+    {
+      "rule_code": "CMP-008",
+      "severity": "MEDIUM"
+    }
+  ]
+}
