@@ -12,6 +12,9 @@ qdrant_local/
 qdrant_probe/
 _tmp_*.py
 samples/*.pdf
+# contrato_demo.pdf é SINTÉTICO (gerado por scripts/make_sample_pdf.py) e
+# necessário para os testes de demo e para o job demo-smoke do CI.
+!samples/contrato_demo.pdf
 !samples/README.md
 .pytest_cache/
 .ruff_cache/
